@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELVET PIXEL STUDIOS — BUILDING YOUR DIGITAL PRESENCE</title>
+  <meta name="description" content="Velvet Pixel Studios — Building Your Digital Presence, One Pixel At A Time. Professional websites, e-commerce, SEO & 1-year maintenance. 7-Day Free Trial. Call +91 12345 67890." />
+  <meta name="keywords" content="web development, UI/UX design, e-commerce, responsive design, SEO, web agency, Velvet Pixel Studios, website maintenance" />
+  <meta property="og:title" content="VELVET PIXEL STUDIOS — BUILDING YOUR DIGITAL PRESENCE" />
+  <meta property="og:description" content="Building Your Digital Presence, One Pixel At A Time. 7-Day Free Trial — Try before you commit." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES & RESET
+    ============================================================ */
+    :root {
+      --bg:          #050A14;
+      --bg-2:        #080F1E;
+      --blue:        #00D4FF;
+      --purple:      #7B61FF;
+      --white:       #F0F4FF;
+      --white-dim:   rgba(240,244,255,0.6);
+      --card-bg:     rgba(8,15,30,0.85);
+      --border:      rgba(0,212,255,0.15);
+      --glow-blue:   0 0 20px rgba(0,212,255,0.5), 0 0 40px rgba(0,212,255,0.2);
+      --glow-purple: 0 0 20px rgba(123,97,255,0.5), 0 0 40px rgba(123,97,255,0.2);
+      --font-head:   'Orbitron', monospace;
+      --font-body:   'Share Tech Mono', monospace;
+      --transition:  0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Circuit-board grid */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px),
+        radial-gradient(circle at 20% 30%, rgba(123,97,255,0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(0,212,255,0.04) 0%, transparent 50%);
+      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+    }
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        radial-gradient(circle 1px at 20px 20px, rgba(0,212,255,0.25) 0%, transparent 100%),
+        radial-gradient(circle 1px at 60px 60px, rgba(123,97,255,0.2) 0%, transparent 100%);
+      background-size: 80px 80px, 160px 160px;
+    }
+
+    section, nav, footer, header { position: relative; z-index: 1; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .container {
+      width: min(1280px, 100%);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 4vw, 3rem);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--blue);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, var(--white) 30%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 0.85rem;
+      color: var(--white-dim);
+      max-width: 600px;
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+    }
+
+    .section-header { text-align: center; margin-bottom: clamp(2.5rem,5vh,4rem); }
+    .section-header .section-desc { margin-inline: auto; }
+
+    .section-line {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 0.5rem; justify-content: center;
+    }
+    .section-line::before, .section-line::after {
+      content: ''; flex: 1; max-width: 60px; height: 1px;
+    }
+    .section-line::before { background: linear-gradient(90deg, transparent, var(--blue)); }
+    .section-line::after  { background: linear-gradient(270deg, transparent, var(--blue)); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 2rem; border-radius: 4px;
+      font-family: var(--font-head); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.15em; cursor: pointer;
+      transition: var(--transition); text-decoration: none; border: none;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--purple)); color: var(--bg); }
+    .btn-primary:hover { box-shadow: var(--glow-blue); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
+    .btn-outline:hover { background: rgba(0,212,255,0.08); box-shadow: var(--glow-blue); transform: translateY(-2px); }
+
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+
+    /* ============================================================
+       INTRO LOADER
+    ============================================================ */
+    #intro-loader {
+      position: fixed; inset: 0; z-index: 9999; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 2rem;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #intro-loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .loader-logo-wrap {
+      position: relative; display: flex; align-items: center;
+      justify-content: center; width: 160px; height: 160px;
+    }
+    .loader-logo-wrap img {
+      width: 100px; height: auto; position: relative; z-index: 2;
+      animation: logoReveal 0.8s ease 0.2s both;
+      filter: drop-shadow(0 0 16px var(--blue));
+    }
+    @keyframes logoReveal {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .ring {
+      position: absolute; border-radius: 50%;
+      border-style: solid; animation: spin linear infinite;
+    }
+    .ring-1 { width: 140px; height: 140px; border-width: 2px; border-color: var(--blue) transparent var(--blue) transparent; animation-duration: 2s; }
+    .ring-2 { width: 115px; height: 115px; border-width: 2px; border-color: transparent var(--purple) transparent var(--purple); animation-duration: 1.4s; animation-direction: reverse; }
+    .ring-3 { width: 90px; height: 90px; border-width: 1px; border-color: rgba(0,212,255,0.3) transparent rgba(0,212,255,0.3) transparent; animation-duration: 3s; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .glow-ring { position: absolute; border-radius: 50%; animation: glowPulse 2s ease-in-out infinite alternate; }
+    .glow-ring-blue { width: 160px; height: 160px; box-shadow: 0 0 30px rgba(0,212,255,0.3), inset 0 0 30px rgba(0,212,255,0.05); }
+    .glow-ring-purple { width: 200px; height: 200px; box-shadow: 0 0 40px rgba(123,97,255,0.2); animation-delay: -1s; }
+    @keyframes glowPulse { from { opacity: 0.4; } to { opacity: 1; } }
+
+    .loader-brand {
+      font-family: var(--font-head); font-size: clamp(1rem,3vw,1.4rem);
+      font-weight: 800; letter-spacing: 0.2em;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: fadeInUp 0.6s ease 0.8s both;
+    }
+    .loader-progress-wrap {
+      width: 260px; display: flex; flex-direction: column; gap: 0.5rem;
+      animation: fadeInUp 0.6s ease 1s both;
+    }
+    .loader-progress-label { font-size: 0.65rem; color: var(--white-dim); letter-spacing: 0.15em; text-align: center; }
+    .loader-progress-bar { width: 100%; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+    .loader-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--purple)); border-radius: 2px; box-shadow: 0 0 10px var(--blue); }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.25rem 0;
+      transition: background var(--transition), backdrop-filter var(--transition), box-shadow var(--transition), padding var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(5,10,20,0.92);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--border), 0 4px 30px rgba(0,0,0,0.5);
+      padding: 0.75rem 0;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+    .nav-brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; flex-shrink: 0; }
+    .nav-brand img { height: 40px; width: auto; filter: drop-shadow(0 0 8px rgba(0,212,255,0.5)); transition: filter var(--transition); }
+    .nav-brand:hover img { filter: drop-shadow(0 0 14px var(--blue)); }
+    .nav-brand-text { font-family: var(--font-head); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; color: var(--white); line-height: 1.2; }
+    .nav-brand-text span { display: block; font-size: 0.55rem; color: var(--blue); letter-spacing: 0.2em; }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-body); font-size: 0.72rem; letter-spacing: 0.15em;
+      color: var(--white-dim); text-decoration: none; position: relative; transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--blue); transform: scaleX(0);
+      transform-origin: left; transition: transform var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-links a.active { color: var(--white); }
+    .nav-cta { margin-left: 1rem; }
+
+    #hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 6px; border-radius: 4px; transition: background var(--transition);
+    }
+    #hamburger:hover { background: rgba(0,212,255,0.08); }
+    #hamburger span { display: block; width: 24px; height: 2px; background: var(--blue); border-radius: 2px; transition: var(--transition); }
+    #hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    #hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    #mobile-menu {
+      position: fixed; top: 0; right: -100%; bottom: 0;
+      width: min(320px,85vw); background: rgba(5,10,20,0.98);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-left: 1px solid var(--border); z-index: 200;
+      display: flex; flex-direction: column; padding: 5rem 2rem 2rem; gap: 0.5rem;
+      transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: -10px 0 40px rgba(0,0,0,0.6);
+    }
+    #mobile-menu.open { right: 0; }
+    #mobile-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      z-index: 150; opacity: 0; visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    #mobile-overlay.open { opacity: 1; visibility: visible; }
+    .mobile-close {
+      position: absolute; top: 1.25rem; right: 1.25rem;
+      background: none; border: 1px solid var(--border); color: var(--white);
+      width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+      font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: var(--transition);
+    }
+    .mobile-close:hover { border-color: var(--blue); color: var(--blue); }
+    .mobile-menu-link {
+      display: block; font-family: var(--font-head); font-size: 0.9rem;
+      letter-spacing: 0.15em; color: var(--white-dim); text-decoration: none;
+      padding: 0.9rem 0; border-bottom: 1px solid var(--border);
+      transition: color var(--transition), padding var(--transition);
+    }
+    .mobile-menu-link:hover { color: var(--blue); padding-left: 0.5rem; }
+    .mobile-menu-cta { margin-top: 1.5rem; width: 100%; justify-content: center; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      min-height: 100svh; display: flex; align-items: center;
+      padding: clamp(6rem,12vh,10rem) 0 clamp(4rem,8vh,6rem);
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: ''; position: absolute; top: -20%; left: -10%; width: 60%; height: 80%;
+      background: radial-gradient(ellipse, rgba(123,97,255,0.08) 0%, transparent 70%);
+      animation: blobMove 8s ease-in-out infinite alternate; pointer-events: none;
+    }
+    #hero::after {
+      content: ''; position: absolute; bottom: -10%; right: -10%; width: 50%; height: 70%;
+      background: radial-gradient(ellipse, rgba(0,212,255,0.06) 0%, transparent 70%);
+      animation: blobMove 10s ease-in-out infinite alternate-reverse; pointer-events: none;
+    }
+    @keyframes blobMove { from { transform: translate(0,0) scale(1); } to { transform: translate(5%,5%) scale(1.1); } }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.25);
+      border-radius: 50px; padding: 0.4rem 1rem; font-size: 0.65rem;
+      color: var(--blue); letter-spacing: 0.2em; margin-bottom: 1.5rem;
+    }
+    .hero-tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); animation: pulseDot 2s ease-in-out infinite; }
+    @keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.3); } }
+
+    .hero-headline {
+      font-family: var(--font-head); font-size: clamp(2.2rem,6vw,5.5rem);
+      font-weight: 900; line-height: 1.05; letter-spacing: 0.03em; margin-bottom: 1.5rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .outline-text { -webkit-text-stroke: 1px rgba(240,244,255,0.25); -webkit-text-fill-color: transparent; }
+
+    .hero-sub { font-size: clamp(0.8rem,1.5vw,0.95rem); color: var(--white-dim); max-width: 580px; line-height: 1.9; margin-bottom: 1.5rem; letter-spacing: 0.06em; }
+
+    /* Trial badge in hero */
+    .hero-trial-badge {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      background: linear-gradient(135deg, rgba(123,97,255,0.15), rgba(0,212,255,0.1));
+      border: 1px solid rgba(123,97,255,0.4); border-radius: 8px;
+      padding: 0.75rem 1.25rem; margin-bottom: 2rem;
+    }
+    .trial-badge-icon { font-size: 1.5rem; }
+    .trial-badge-text { display: flex; flex-direction: column; }
+    .trial-badge-title { font-family: var(--font-head); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; color: var(--purple); }
+    .trial-badge-sub { font-size: 0.62rem; color: var(--white-dim); letter-spacing: 0.1em; }
+
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 4rem; }
+
+    .scroll-indicator { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .scroll-indicator-label { font-size: 0.6rem; color: var(--white-dim); letter-spacing: 0.2em; }
+    .scroll-mouse { width: 26px; height: 40px; border: 2px solid rgba(0,212,255,0.4); border-radius: 13px; display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; }
+    .scroll-wheel { width: 3px; height: 8px; background: var(--blue); border-radius: 2px; animation: scrollWheel 2s ease-in-out infinite; }
+    @keyframes scrollWheel { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(10px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about { padding: clamp(4rem,8vh,7rem) 0; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+    .about-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+    .about-logo-glow { position: relative; display: inline-block; }
+    .about-logo-glow img { width: 200px; height: auto; position: relative; z-index: 1; filter: drop-shadow(0 0 30px rgba(0,212,255,0.4)); }
+    .about-logo-glow::before { content: ''; position: absolute; inset: -30px; border-radius: 50%; background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%); animation: logoPulse 3s ease-in-out infinite alternate; }
+    .about-logo-glow::after { content: ''; position: absolute; inset: -60px; border-radius: 50%; background: radial-gradient(circle, rgba(123,97,255,0.07) 0%, transparent 70%); animation: logoPulse 4s ease-in-out infinite alternate-reverse; }
+    @keyframes logoPulse { from { opacity: 0.5; transform: scale(0.95); } to { opacity: 1; transform: scale(1.05); } }
+
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+
+    .stat-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 1.5rem; text-align: center; transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--blue), var(--purple)); transform: scaleX(0); transform-origin: left; transition: transform var(--transition); }
+    .stat-card:hover::before { transform: scaleX(1); }
+    .stat-card:hover { border-color: rgba(0,212,255,0.3); box-shadow: 0 8px 30px rgba(0,212,255,0.1); transform: translateY(-4px); }
+
+    .stat-number { font-family: var(--font-head); font-size: clamp(1.8rem,3vw,2.5rem); font-weight: 900; background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; margin-bottom: 0.4rem; }
+    .stat-label { font-size: 0.65rem; color: var(--white-dim); letter-spacing: 0.15em; }
+
+    /* ============================================================
+       SERVICES
+    ============================================================ */
+    #services {
+      padding: clamp(4rem,8vh,7rem) 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(8,15,30,0.5) 50%, transparent 100%);
+    }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+
+    /* Spotlight hover — CSS :has() */
+    .spotlight-grid:has(.spotlight-card:hover) .spotlight-card:not(:hover) {
+      transform: scale(0.94); filter: brightness(0.55) blur(1px);
+    }
+    .spotlight-grid .spotlight-card:hover {
+      transform: scale(1.06) translateZ(0); filter: brightness(1) blur(0); z-index: 10;
+      box-shadow: 0 20px 50px rgba(0,212,255,0.2), 0 0 0 1px rgba(0,212,255,0.3), var(--glow-blue);
+    }
+
+    .spotlight-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 2rem 1.75rem;
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), filter 0.35s cubic-bezier(0.4,0,0.2,1), box-shadow 0.35s cubic-bezier(0.4,0,0.2,1), border-color 0.35s ease;
+      position: relative; overflow: hidden;
+    }
+    .spotlight-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--blue), var(--purple)); opacity: 0; transition: opacity var(--transition); }
+    .spotlight-card:hover::after { opacity: 1; }
+
+    .service-icon { font-size: 2rem; margin-bottom: 1.25rem; display: block; line-height: 1; }
+    .service-title { font-family: var(--font-head); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+    .service-desc { font-size: 0.75rem; color: var(--white-dim); line-height: 1.8; letter-spacing: 0.04em; }
+
+    /* ============================================================
+       WHAT'S INCLUDED — Year 1 benefits + Maintenance
+    ============================================================ */
+    #included {
+      padding: clamp(4rem,8vh,7rem) 0;
+    }
+
+    .included-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .included-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .included-panel::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+    }
+
+    .included-panel-title {
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--blue);
+      margin-bottom: 0.25rem;
+    }
+    .included-panel-sub {
+      font-size: 0.65rem;
+      color: var(--white-dim);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .included-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .included-list li {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding-bottom: 1rem; border-bottom: 1px solid rgba(0,212,255,0.07);
+    }
+    .included-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .included-icon {
+      width: 38px; height: 38px; border-radius: 8px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(123,97,255,0.1));
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .included-item-title { font-family: var(--font-head); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
+    .included-item-desc { font-size: 0.65rem; color: var(--white-dim); line-height: 1.6; letter-spacing: 0.04em; }
+
+    /* ============================================================
+       HOW IT WORKS
+    ============================================================ */
+    #how-it-works {
+      padding: clamp(4rem,8vh,7rem) 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(8,15,30,0.5) 50%, transparent 100%);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      margin-top: 0.5rem;
+      position: relative;
+    }
+
+    /* connecting line */
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 38px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--blue));
+      z-index: 0;
+    }
+
+    .step-card {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 0 1rem; position: relative; z-index: 1;
+    }
+
+    .step-num {
+      width: 76px; height: 76px; border-radius: 50%;
+      background: var(--bg-2);
+      border: 2px solid var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head); font-size: 1.4rem; font-weight: 900;
+      color: var(--blue);
+      margin-bottom: 1.25rem;
+      box-shadow: 0 0 20px rgba(0,212,255,0.2);
+      position: relative;
+    }
+    .step-num::after {
+      content: attr(data-icon);
+      position: absolute; bottom: -6px; right: -6px;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .step-title { font-family: var(--font-head); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 0.5rem; line-height: 1.3; }
+    .step-desc { font-size: 0.62rem; color: var(--white-dim); line-height: 1.6; letter-spacing: 0.04em; }
+
+    /* ============================================================
+       WHY CHOOSE US
+    ============================================================ */
+    #why-us { padding: clamp(4rem,8vh,7rem) 0; }
+
+    .why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+
+    .why-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.75rem; text-align: center; transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .why-card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,212,255,0.1); }
+    .why-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--purple), var(--blue)); transform: scaleX(0); transform-origin: left; transition: transform var(--transition); }
+    .why-card:hover::before { transform: scaleX(1); }
+
+    .why-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+    .why-title { font-family: var(--font-head); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .why-desc { font-size: 0.68rem; color: var(--white-dim); line-height: 1.7; letter-spacing: 0.04em; }
+
+    /* ============================================================
+       IDEAL FOR
+    ============================================================ */
+    #ideal-for {
+      padding: clamp(3rem,6vh,5rem) 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(8,15,30,0.5) 50%, transparent 100%);
+    }
+
+    .ideal-scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .ideal-pill {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 50px; padding: 0.6rem 1.25rem;
+      font-family: var(--font-body); font-size: 0.7rem; letter-spacing: 0.1em;
+      color: var(--white-dim); transition: var(--transition); cursor: default;
+    }
+    .ideal-pill:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,212,255,0.1); }
+    .ideal-pill-icon { font-size: 1.1rem; }
+
+    /* ============================================================
+       SPECIAL OFFER BANNER
+    ============================================================ */
+    #trial-offer {
+      padding: clamp(3rem,6vh,5rem) 0;
+    }
+
+    .trial-banner {
+      background: linear-gradient(135deg, rgba(123,97,255,0.12), rgba(0,212,255,0.08));
+      border: 1px solid rgba(123,97,255,0.4);
+      border-radius: 20px;
+      padding: clamp(2rem,4vw,3.5rem);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .trial-banner::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--blue), var(--purple));
+    }
+    .trial-banner-rocket {
+      position: absolute; right: 3rem; top: 50%; transform: translateY(-50%);
+      font-size: 5rem; opacity: 0.08; pointer-events: none; user-select: none;
+    }
+
+    .trial-badge-label {
+      font-family: var(--font-body); font-size: 0.65rem; letter-spacing: 0.25em;
+      color: var(--purple); margin-bottom: 0.5rem;
+    }
+    .trial-headline {
+      font-family: var(--font-head); font-size: clamp(1.4rem,3vw,2.2rem);
+      font-weight: 900; letter-spacing: 0.05em; margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--white), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .trial-sub { font-size: 0.8rem; color: var(--white-dim); line-height: 1.7; letter-spacing: 0.05em; max-width: 540px; }
+
+    .trial-actions { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-end; flex-shrink: 0; }
+    .trial-note { font-size: 0.6rem; color: var(--white-dim); letter-spacing: 0.1em; text-align: right; }
+
+    /* ============================================================
+       PORTFOLIO
+    ============================================================ */
+    #portfolio { padding: clamp(4rem,8vh,7rem) 0; }
+
+    .portfolio-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+
+    .portfolio-card {
+      aspect-ratio: 4/3; border-radius: 12px; overflow: hidden;
+      position: relative; cursor: pointer; background: var(--card-bg); border: 1px solid var(--border);
+    }
+    .portfolio-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+    .p1 { background: linear-gradient(135deg, #0a1628, #0d2040); }
+    .p2 { background: linear-gradient(135deg, #0a0a20, #1a0a30); }
+    .p3 { background: linear-gradient(135deg, #051428, #0a2040); }
+    .p4 { background: linear-gradient(135deg, #0d0a28, #1a1050); }
+    .p5 { background: linear-gradient(135deg, #050a20, #0a1835); }
+    .p6 { background: linear-gradient(135deg, #0a0520, #15083a); }
+
+    .portfolio-num { font-family: var(--font-head); font-size: clamp(4rem,10vw,7rem); font-weight: 900; color: rgba(0,212,255,0.07); position: absolute; bottom: 0.5rem; right: 1rem; line-height: 1; pointer-events: none; user-select: none; }
+    .portfolio-corner { position: absolute; top: 1rem; left: 1rem; width: 30px; height: 30px; border-top: 2px solid rgba(0,212,255,0.3); border-left: 2px solid rgba(0,212,255,0.3); }
+    .portfolio-corner-br { position: absolute; bottom: 1rem; right: 1rem; width: 30px; height: 30px; border-bottom: 2px solid rgba(0,212,255,0.3); border-right: 2px solid rgba(0,212,255,0.3); }
+    .portfolio-tech-label { font-family: var(--font-body); font-size: 0.6rem; letter-spacing: 0.12em; color: rgba(0,212,255,0.25); }
+
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(0,212,255,0.88), rgba(123,97,255,0.88));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.75rem; opacity: 0; transition: opacity var(--transition); padding: 1.5rem; text-align: center;
+    }
+    .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-title { font-family: var(--font-head); font-size: 0.9rem; font-weight: 700; color: var(--bg); letter-spacing: 0.1em; }
+    .portfolio-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+    .portfolio-tag { background: rgba(5,10,20,0.3); border: 1px solid rgba(5,10,20,0.4); border-radius: 50px; padding: 0.2rem 0.75rem; font-size: 0.6rem; color: var(--bg); letter-spacing: 0.12em; }
+
+    /* ============================================================
+       PRICING
+    ============================================================ */
+    #pricing {
+      padding: clamp(4rem,8vh,7rem) 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(8,15,30,0.5) 50%, transparent 100%);
+    }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; align-items: start; }
+
+    .pricing-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem 2rem; position: relative; }
+    .pricing-card.featured { background: linear-gradient(135deg, rgba(0,212,255,0.07), rgba(123,97,255,0.07)); border-color: rgba(0,212,255,0.35); transform: scale(1.03); }
+
+    .popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--blue), var(--purple)); color: var(--bg); font-family: var(--font-head); font-size: 0.58rem; font-weight: 800; letter-spacing: 0.15em; padding: 0.3rem 1rem; border-radius: 50px; white-space: nowrap; }
+
+    .pricing-tier { font-family: var(--font-body); font-size: 0.65rem; letter-spacing: 0.2em; color: var(--blue); margin-bottom: 0.75rem; }
+    .pricing-name { font-family: var(--font-head); font-size: 1.4rem; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 1.25rem; }
+    .pricing-price { display: flex; align-items: flex-start; gap: 0.25rem; margin-bottom: 0.5rem; }
+    .price-currency { font-family: var(--font-head); font-size: 1rem; font-weight: 700; color: var(--blue); margin-top: 0.5rem; }
+    .price-amount { font-family: var(--font-head); font-size: clamp(2.5rem,4vw,3.5rem); font-weight: 900; background: linear-gradient(135deg, var(--white), var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+    .price-period { font-size: 0.65rem; color: var(--white-dim); align-self: flex-end; margin-bottom: 0.3rem; letter-spacing: 0.1em; }
+
+    .pricing-desc { font-size: 0.72rem; color: var(--white-dim); line-height: 1.7; margin-bottom: 1.75rem; letter-spacing: 0.04em; }
+    .pricing-divider { height: 1px; background: var(--border); margin-bottom: 1.5rem; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+    .pricing-features li { display: flex; align-items: center; gap: 0.75rem; font-size: 0.72rem; color: var(--white-dim); letter-spacing: 0.04em; }
+    .pricing-features li .check { width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--purple)); display: flex; align-items: center; justify-content: center; font-size: 0.6rem; flex-shrink: 0; color: var(--bg); }
+    .pricing-features li .cross { width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; font-size: 0.6rem; flex-shrink: 0; color: var(--white-dim); }
+    .pricing-features li.inactive { opacity: 0.45; }
+    .pricing-cta { width: 100%; justify-content: center; }
+
+    /* Pricing note */
+    .pricing-note { font-size: 0.62rem; color: var(--white-dim); letter-spacing: 0.08em; text-align: center; margin-top: 2rem; padding: 1rem; background: rgba(0,212,255,0.04); border: 1px solid var(--border); border-radius: 8px; }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact { padding: clamp(4rem,8vh,7rem) 0; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+    .contact-info-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-info-item { display: flex; align-items: flex-start; gap: 1rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; transition: var(--transition); }
+    .contact-info-item:hover { border-color: rgba(0,212,255,0.3); transform: translateX(4px); }
+    .contact-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .contact-info-label { font-size: 0.6rem; letter-spacing: 0.18em; color: var(--blue); margin-bottom: 0.3rem; }
+    .contact-info-value { font-family: var(--font-body); font-size: 0.8rem; color: var(--white); letter-spacing: 0.05em; }
+    .contact-info-value a { color: inherit; text-decoration: none; }
+    .contact-info-value a:hover { color: var(--blue); }
+
+    .contact-form { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .form-group label { font-size: 0.62rem; letter-spacing: 0.18em; color: var(--blue); }
+    .form-control { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 0.85rem 1rem; color: var(--white); font-family: var(--font-body); font-size: 0.78rem; letter-spacing: 0.05em; width: 100%; transition: var(--transition); -webkit-appearance: none; appearance: none; }
+    .form-control::placeholder { color: rgba(240,244,255,0.25); }
+    .form-control:focus { outline: none; border-color: var(--blue); background: rgba(0,212,255,0.04); box-shadow: 0 0 0 3px rgba(0,212,255,0.1); }
+    textarea.form-control { resize: vertical; min-height: 120px; }
+    select.form-control { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300D4FF' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; cursor: pointer; }
+    select.form-control option { background: #0D1525; color: var(--white); text-transform: uppercase; }
+    .form-submit { width: 100%; justify-content: center; font-size: 0.75rem; padding: 1rem; }
+
+    /* Social links */
+    .social-links { display: flex; gap: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .social-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; color: var(--white-dim); text-decoration: none; letter-spacing: 0.1em; transition: color var(--transition); }
+    .social-link:hover { color: var(--blue); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #footer { border-top: 1px solid var(--border); padding: 3rem 0; background: rgba(5,10,20,0.8); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
+    .footer-brand { display: flex; align-items: center; gap: 0.75rem; }
+    .footer-brand img { height: 36px; filter: drop-shadow(0 0 8px rgba(0,212,255,0.4)); }
+    .footer-brand-text { font-family: var(--font-head); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; color: var(--white); }
+    .footer-brand-text small { display: block; font-size: 0.5rem; color: var(--white-dim); letter-spacing: 0.12em; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; list-style: none; }
+    .footer-links a { font-size: 0.65rem; color: var(--white-dim); text-decoration: none; letter-spacing: 0.15em; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--blue); }
+    .footer-copy { font-size: 0.62rem; color: var(--white-dim); letter-spacing: 0.1em; text-align: center; width: 100%; padding-top: 1.5rem; border-top: 1px solid var(--border); margin-top: 0.5rem; }
+
+    /* ============================================================
+       SCROLL-REVEAL
+    ============================================================ */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    .hero-reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .hero-reveal.visible { opacity: 1; transform: translateY(0); }
+    .hero-reveal.reveal-delay-1 { transition-delay: 0.15s; }
+    .hero-reveal.reveal-delay-2 { transition-delay: 0.3s; }
+    .hero-reveal.reveal-delay-3 { transition-delay: 0.45s; }
+    .hero-reveal.reveal-delay-4 { transition-delay: 0.6s; }
+    .hero-reveal.reveal-delay-5 { transition-delay: 0.75s; }
+
+    /* ============================================================
+       REDUCED MOTION
+    ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .reveal, .hero-reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* ============================================================
+       RESPONSIVE — 1024px
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .about-grid { gap: 2.5rem; }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .portfolio-grid { grid-template-columns: repeat(2,1fr); }
+      .pricing-grid { gap: 1rem; }
+      .pricing-card.featured { transform: scale(1.02); }
+      .contact-grid { gap: 2.5rem; }
+      .steps-grid { grid-template-columns: repeat(3,1fr); gap: 2rem; }
+      .steps-grid::before { display: none; }
+      .why-grid { grid-template-columns: repeat(2,1fr); }
+      .included-grid { grid-template-columns: 1fr; }
+      .trial-banner { grid-template-columns: 1fr; }
+      .trial-actions { align-items: flex-start; }
+      .trial-note { text-align: left; }
+    }
+
+    /* ============================================================
+       RESPONSIVE — 768px
+    ============================================================ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      #hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; text-align: center; }
+      .about-visual { order: -1; }
+      .section-desc { margin-inline: auto; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; }
+      .pricing-card.featured { transform: scale(1); }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { justify-content: center; text-align: center; }
+      .footer-links { justify-content: center; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ============================================================
+       RESPONSIVE — 480px / 375px
+    ============================================================ */
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; }
+      .btn { justify-content: center; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .contact-form { padding: 1.5rem; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .trial-actions .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       INTRO LOADER
+  ============================================================ -->
+  <div id="intro-loader" role="status" aria-label="Loading Velvet Pixel Studios">
+    <div class="loader-logo-wrap">
+      <div class="glow-ring glow-ring-purple"></div>
+      <div class="glow-ring glow-ring-blue"></div>
+      <div class="ring ring-3"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-1"></div>
+      <img src="Screenshot 2026-06-19 214118.png" alt="Velvet Pixel Studios Logo" />
+    </div>
+    <div class="loader-brand">VELVET PIXEL STUDIOS</div>
+    <div class="loader-progress-wrap">
+      <div class="loader-progress-label" id="loader-pct">INITIALIZING... 0%</div>
+      <div class="loader-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div class="loader-progress-fill" id="loader-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE OVERLAY + DRAWER -->
+  <div id="mobile-overlay" aria-hidden="true"></div>
+  <nav id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+    <button class="mobile-close" id="mobile-close" aria-label="Close menu">&#x2715;</button>
+    <a href="#hero"         class="mobile-menu-link" onclick="closeMobileMenu()">HOME</a>
+    <a href="#about"        class="mobile-menu-link" onclick="closeMobileMenu()">ABOUT</a>
+    <a href="#services"     class="mobile-menu-link" onclick="closeMobileMenu()">SERVICES</a>
+    <a href="#included"     class="mobile-menu-link" onclick="closeMobileMenu()">WHAT'S INCLUDED</a>
+    <a href="#how-it-works" class="mobile-menu-link" onclick="closeMobileMenu()">HOW IT WORKS</a>
+    <a href="#portfolio"    class="mobile-menu-link" onclick="closeMobileMenu()">PORTFOLIO</a>
+    <a href="#pricing"      class="mobile-menu-link" onclick="closeMobileMenu()">PRICING</a>
+    <a href="#contact"      class="mobile-menu-link" onclick="closeMobileMenu()">CONTACT</a>
+    <a href="#contact" class="btn btn-primary mobile-menu-cta" onclick="closeMobileMenu()">GET A QUOTE</a>
+  </nav>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header id="navbar" role="banner">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-brand" aria-label="Velvet Pixel Studios Home">
+        <img src="Screenshot 2026-06-19 214118.png" alt="Velvet Pixel Studios Logo" />
+        <div class="nav-brand-text">
+          VELVET PIXEL
+          <span>STUDIOS</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#hero">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#services">SERVICES</a></li>
+        <li><a href="#included">INCLUDED</a></li>
+        <li><a href="#how-it-works">HOW IT WORKS</a></li>
+        <li><a href="#portfolio">PORTFOLIO</a></li>
+        <li><a href="#pricing">PRICING</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+
+      <a href="#contact" class="btn btn-primary nav-cta">GET A QUOTE</a>
+
+      <button id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         HERO
+    ============================================================ -->
+    <section id="hero" aria-labelledby="hero-headline">
+      <div class="container">
+        <div class="hero-tag hero-reveal">
+          <span class="hero-tag-dot"></span>
+          BUILDING YOUR DIGITAL PRESENCE, ONE PIXEL AT A TIME
+        </div>
+
+        <h1 class="hero-headline hero-reveal reveal-delay-1" id="hero-headline">
+          MODERN.&nbsp; <span class="gradient-text">RESPONSIVE.</span><br>
+          FAST. &nbsp;<span class="outline-text">BUSINESS-FOCUSED.</span>
+        </h1>
+
+        <p class="hero-sub hero-reveal reveal-delay-2">
+          WE CREATE STUNNING WEBSITES THAT HELP YOUR BUSINESS GROW ONLINE —
+          FROM LANDING PAGES TO FULL E-COMMERCE STORES. PROFESSIONAL DESIGN,
+          BLAZING PERFORMANCE, AND 1-YEAR COMPLETE MAINTENANCE INCLUDED.
+        </p>
+
+        <div class="hero-trial-badge hero-reveal reveal-delay-3">
+          <span class="trial-badge-icon">&#x1F680;</span>
+          <div class="trial-badge-text">
+            <span class="trial-badge-title">&#x2605; SPECIAL LAUNCH OFFER — 7 DAYS FREE WEBSITE TRIAL</span>
+            <span class="trial-badge-sub">EXPERIENCE YOUR WEBSITE LIVE BEFORE MAKING ANY DECISION. NO UPFRONT COMMITMENT.</span>
+          </div>
+        </div>
+
+        <div class="hero-btns hero-reveal reveal-delay-4">
+          <a href="#trial-offer" class="btn btn-primary" id="btn-free-trial">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            START FREE TRIAL
+          </a>
+          <a href="#portfolio" class="btn btn-outline" id="btn-view-work">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            VIEW OUR WORK
+          </a>
+        </div>
+
+        <div class="scroll-indicator hero-reveal reveal-delay-5" aria-hidden="true">
+          <span class="scroll-indicator-label">SCROLL TO EXPLORE</span>
+          <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT
+    ============================================================ -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-logo-glow">
+              <img src="Screenshot 2026-06-19 214118.png" alt="Velvet Pixel Studios" />
+            </div>
+          </div>
+          <div>
+            <p class="section-label reveal">WHO WE ARE</p>
+            <h2 class="section-title reveal reveal-delay-1" id="about-title">GET YOUR BUSINESS ONLINE TODAY</h2>
+            <p class="section-desc reveal reveal-delay-2">
+              VELVET PIXEL STUDIOS IS YOUR TRUSTED DIGITAL PARTNER FOR PROFESSIONAL WEB DESIGN
+              AND DEVELOPMENT. WE BUILD MODERN, FAST, AND RESPONSIVE WEBSITES THAT MAKE YOUR
+              BUSINESS STAND OUT — AND WE BACK THEM WITH A FULL YEAR OF MAINTENANCE AND SUPPORT.
+            </p>
+            <p class="section-desc reveal reveal-delay-3" style="margin-top:1rem;">
+              A GREAT WEBSITE IS THE FIRST STEP TOWARDS BUSINESS GROWTH. LET US HELP YOU TAKE IT.
+            </p>
+            <div class="stats-grid">
+              <div class="stat-card reveal reveal-delay-1">
+                <div class="stat-number" data-count="120">0</div>
+                <div class="stat-label">PROJECTS DELIVERED</div>
+              </div>
+              <div class="stat-card reveal reveal-delay-2">
+                <div class="stat-number" data-count="98">0</div>
+                <div class="stat-label">CLIENT SATISFACTION %</div>
+              </div>
+              <div class="stat-card reveal reveal-delay-3">
+                <div class="stat-number" data-count="6">0</div>
+                <div class="stat-label">YEARS OF EXPERIENCE</div>
+              </div>
+              <div class="stat-card reveal reveal-delay-4">
+                <div class="stat-number" data-count="15">0</div>
+                <div class="stat-label">INDUSTRIES SERVED</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SERVICES
+    ============================================================ -->
+    <section id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label reveal">WHAT WE OFFER</p>
+          <div class="section-line reveal"></div>
+          <h2 class="section-title reveal reveal-delay-1" id="services-title">OUR SERVICES</h2>
+          <p class="section-desc reveal reveal-delay-2">
+            EVERYTHING YOU NEED TO GROW ONLINE — UNDER ONE ROOF.
+          </p>
+        </div>
+        <div class="services-grid spotlight-grid" id="services-grid">
+          <article class="spotlight-card reveal reveal-delay-1">
+            <span class="service-icon" aria-hidden="true">&#x1F310;</span>
+            <h3 class="service-title">BUSINESS WEBSITES</h3>
+            <p class="service-desc">PROFESSIONAL WEBSITES BUILT FOR YOUR BRAND — MODERN DESIGN, FAST LOADING, AND BUILT TO CONVERT VISITORS INTO CUSTOMERS.</p>
+          </article>
+          <article class="spotlight-card reveal reveal-delay-2">
+            <span class="service-icon" aria-hidden="true">&#x1F6D2;</span>
+            <h3 class="service-title">E-COMMERCE STORES</h3>
+            <p class="service-desc">SELL ONLINE WITH POWERFUL E-COMMERCE SOLUTIONS. SEAMLESS CHECKOUT, PRODUCT MANAGEMENT, AND REVENUE-OPTIMISED STOREFRONTS.</p>
+          </article>
+          <article class="spotlight-card reveal reveal-delay-3">
+            <span class="service-icon" aria-hidden="true">&#x1F4F1;</span>
+            <h3 class="service-title">MOBILE-RESPONSIVE DESIGN</h3>
+            <p class="service-desc">PERFECT EXPERIENCE ON ALL DEVICES — FLAWLESS ON EVERY SCREEN FROM 4K MONITORS TO THE SMALLEST SMARTPHONES.</p>
+          </article>
+          <article class="spotlight-card reveal reveal-delay-2">
+            <span class="service-icon" aria-hidden="true">&#x26A1;</span>
+            <h3 class="service-title">FAST LOADING WEBSITES</h3>
+            <p class="service-desc">SPEED-OPTIMISED BUILDS FOR BETTER PERFORMANCE. CORE WEB VITALS PERFECTION THAT KEEPS USERS ENGAGED AND BOOSTS RANKINGS.</p>
+          </article>
+          <article class="spotlight-card reveal reveal-delay-3">
+            <span class="service-icon" aria-hidden="true">&#x1F50D;</span>
+            <h3 class="service-title">SEO-FRIENDLY STRUCTURE</h3>
+            <p class="service-desc">BUILT TO RANK HIGHER IN SEARCH ENGINES. TECHNICAL SEO, STRUCTURED DATA, AND CONTENT OPTIMISATION FROM DAY ONE.</p>
+          </article>
+          <article class="spotlight-card reveal reveal-delay-4">
+            <span class="service-icon" aria-hidden="true">&#x1F6E0;&#xFE0F;</span>
+            <h3 class="service-title">WEBSITE UPDATES &amp; SUPPORT</h3>
+            <p class="service-desc">REGULAR UPDATES AND TECHNICAL SUPPORT THROUGHOUT THE YEAR. WE'RE ALWAYS HERE WHEN YOU NEED US — 24/7.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WHAT'S INCLUDED
+    ============================================================ -->
+    <section id="included" aria-labelledby="included-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label reveal">FULL PACKAGE</p>
+          <div class="section-line reveal"></div>
+          <h2 class="section-title reveal reveal-delay-1" id="included-title">WEBSITE DEVELOPMENT &amp; MAINTENANCE</h2>
+          <p class="section-desc reveal reveal-delay-2">
+            EVERYTHING YOU NEED TO GROW ONLINE — INCLUDED IN YOUR FIRST YEAR.
+          </p>
+        </div>
+
+        <div class="included-grid">
+          <!-- Year 1 -->
+          <div class="included-panel reveal reveal-delay-1">
+            <div class="included-panel-title">&#x1F4C5; WHAT'S INCLUDED IN THE FIRST YEAR</div>
+            <div class="included-panel-sub">YOUR COMPLETE DIGITAL FOUNDATION — BUILT RIGHT FROM THE START</div>
+            <ul class="included-list">
+              <li>
+                <div class="included-icon">&#x2601;&#xFE0F;</div>
+                <div>
+                  <div class="included-item-title">1) FREE HOSTING</div>
+                  <div class="included-item-desc">RELIABLE AND SECURE HOSTING FOR YOUR WEBSITE — NO EXTRA COST IN YOUR FIRST YEAR.</div>
+                </div>
+              </li>
+              <li>
+                <div class="included-icon">&#x1F310;</div>
+                <div>
+                  <div class="included-item-title">2) FREE DOMAIN</div>
+                  <div class="included-item-desc">GET YOUR CUSTOM DOMAIN NAME ABSOLUTELY FREE — YOUR BRAND'S ONLINE IDENTITY.</div>
+                </div>
+              </li>
+              <li>
+                <div class="included-icon">&#x270F;&#xFE0F;</div>
+                <div>
+                  <div class="included-item-title">3) UNLIMITED MINOR UPDATES</div>
+                  <div class="included-item-desc">WE KEEP YOUR CONTENT FRESH WHENEVER YOU NEED — TEXT CHANGES, IMAGE SWAPS, TWEAKS.</div>
+                </div>
+              </li>
+              <li>
+                <div class="included-icon">&#x1F4F2;</div>
+                <div>
+                  <div class="included-item-title">4) WHATSAPP, EMAIL &amp; SOCIAL MEDIA INTEGRATION</div>
+                  <div class="included-item-desc">STAY CONNECTED WITH YOUR AUDIENCE ACROSS ALL PLATFORMS SEAMLESSLY.</div>
+                </div>
+              </li>
+              <li>
+                <div class="included-icon">&#x1F4BB;</div>
+                <div>
+                  <div class="included-item-title">5) MOBILE &amp; DESKTOP RESPONSIVE WEBSITE</div>
+                  <div class="included-item-desc">PERFECT EXPERIENCE ON EVERY DEVICE AND SCREEN SIZE — GUARANTEED.</div>
+                </div>
+              </li>
+              <li>
+                <div class="included-icon">&#x1F6E1;&#xFE0F;</div>
+                <div>
+                  <div class="included-item-title">6) 24/7 TECHNICAL SUPPORT</div>
+                  <div class="included-item-desc">WE'RE ALWAYS HERE WHEN YOU NEED US — ROUND-THE-CLOCK TECHNICAL ASSISTANCE.</div>
+                </div>
+              </li>
+              <li>
+                <div class="included-icon">&#x1F4CB;</div>
+                <div>
+                  <div class="included-item-title">7) SMART INQUIRY FORMS</div>
+                  <div class="included-item-desc">COLLECT AND MANAGE LEADS WITH SMART INQUIRY FORMS DIRECTLY ON YOUR WEBSITE.</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 1-Year Maintenance -->
+          <div class="included-panel reveal reveal-delay-2">
+            <div class="included-panel-title">&#x2699;&#xFE0F; 1 YEAR WEBSITE MAINTENANCE INCLUDES</div>
+            <div class="included-panel-sub">ONGOING CARE TO KEEP YOUR SITE HEALTHY, FAST, AND UP TO DATE</div>
+            <ul class="included-list">
+              <li>
+                <div class="included-icon">&#x1F4CA;</div>
+                <div>
+                  <div class="included-item-title">1) REGULAR WEBSITE HEALTH CHECKS</div>
+                  <div class="included-item-desc">WE REGULARLY MONITOR YOUR WEBSITE TO KEEP IT HEALTHY AND ERROR-FREE AT ALL TIMES.</div>
+                </div>
+              </li>
+              <li>
+                <div class="included-icon">&#x1F5BC;&#xFE0F;</div>
+                <div>
+                  <div class="included-item-title">2) CONTENT &amp; IMAGE UPDATES</div>
+                  <div class="included-item-desc">UPDATE TEXT, IMAGES AND OTHER CONTENT TO KEEP YOUR WEBSITE CURRENT AND ENGAGING.</div>
+                </div>
+              </li>
+              <li>
+                <div class="included-icon">&#x1F517;</div>
+                <div>
+                  <div class="included-item-title">3) BROKEN LINK DETECTION &amp; FIXES</div>
+                  <div class="included-item-desc">WE FIND AND FIX BROKEN LINKS TO ENSURE A SMOOTH, FRUSTRATION-FREE USER EXPERIENCE.</div>
+                </div>
+              </li>
+              <li>
+                <div class="included-icon">&#x1F4AC;</div>
+                <div>
+                  <div class="included-item-title">4) CONTACT FORM &amp; WHATSAPP FORM MONITORING</div>
+                  <div class="included-item-desc">WE MONITOR YOUR FORMS AND MAKE SURE ALL INQUIRIES REACH YOU WITHOUT INTERRUPTION.</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HOW IT WORKS
+    ============================================================ -->
+    <section id="how-it-works" aria-labelledby="hiw-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label reveal">THE PROCESS</p>
+          <div class="section-line reveal"></div>
+          <h2 class="section-title reveal reveal-delay-1" id="hiw-title">HOW IT WORKS</h2>
+          <p class="section-desc reveal reveal-delay-2">FROM FIRST CONVERSATION TO GOING LIVE — A CLEAR, SIMPLE JOURNEY.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal reveal-delay-1">
+            <div class="step-num" data-icon="&#x1F4AC;">01</div>
+            <h3 class="step-title">DISCUSS YOUR REQUIREMENTS</h3>
+            <p class="step-desc">TELL US ABOUT YOUR BUSINESS, GOALS, AND VISION. WE LISTEN AND PLAN THE PERFECT SOLUTION.</p>
+          </div>
+          <div class="step-card reveal reveal-delay-2">
+            <div class="step-num" data-icon="&#x26A1;">02</div>
+            <h3 class="step-title">WE BUILD YOUR WEBSITE</h3>
+            <p class="step-desc">OUR TEAM DESIGNS AND DEVELOPS YOUR WEBSITE WITH PRECISION, SPEED, AND ATTENTION TO DETAIL.</p>
+          </div>
+          <div class="step-card reveal reveal-delay-3">
+            <div class="step-num" data-icon="&#x1F4C5;">03</div>
+            <h3 class="step-title">ENJOY A 7-DAY FREE TRIAL</h3>
+            <p class="step-desc">EXPERIENCE YOUR LIVE WEBSITE FOR 7 DAYS — COMPLETELY FREE. TEST IT BEFORE YOU COMMIT.</p>
+          </div>
+          <div class="step-card reveal reveal-delay-4">
+            <div class="step-num" data-icon="&#x2714;">04</div>
+            <h3 class="step-title">APPROVE &amp; GO LIVE</h3>
+            <p class="step-desc">HAPPY? WE LAUNCH YOUR WEBSITE TO THE WORLD. YOUR BRAND IS NOW LIVE AND READY TO GROW.</p>
+          </div>
+          <div class="step-card reveal reveal-delay-5">
+            <div class="step-num" data-icon="&#x1F4F1;">05</div>
+            <h3 class="step-title">ANNUAL SUPPORT &amp; HOSTING</h3>
+            <p class="step-desc">SIT BACK AND GROW. WE HANDLE ALL MAINTENANCE, HOSTING, AND UPDATES FOR THE FULL YEAR.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WHY CHOOSE US
+    ============================================================ -->
+    <section id="why-us" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label reveal">OUR ADVANTAGES</p>
+          <div class="section-line reveal"></div>
+          <h2 class="section-title reveal reveal-delay-1" id="why-title">WHY CHOOSE US?</h2>
+          <p class="section-desc reveal reveal-delay-2">HERE'S WHY BUSINESSES TRUST VELVET PIXEL STUDIOS WITH THEIR DIGITAL PRESENCE.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card reveal reveal-delay-1">
+            <span class="why-icon" aria-hidden="true">&#x1F3A8;</span>
+            <h3 class="why-title">PROFESSIONAL DESIGN</h3>
+            <p class="why-desc">STUNNING, CUSTOM DESIGNS BUILT TO IMPRESS YOUR VISITORS AND REFLECT YOUR BRAND IDENTITY.</p>
+          </div>
+          <div class="why-card reveal reveal-delay-2">
+            <span class="why-icon" aria-hidden="true">&#x1F4C5;</span>
+            <h3 class="why-title">7-DAY FREE TRIAL</h3>
+            <p class="why-desc">SEE YOUR WEBSITE LIVE BEFORE YOU COMMIT A SINGLE RUPEE. TRY BEFORE YOU BUY.</p>
+          </div>
+          <div class="why-card reveal reveal-delay-3">
+            <span class="why-icon" aria-hidden="true">&#x1F91D;</span>
+            <h3 class="why-title">NO UPFRONT COMMITMENT</h3>
+            <p class="why-desc">ZERO RISK TO GET STARTED. REVIEW YOUR LIVE WEBSITE FIRST — THEN DECIDE TO GO AHEAD.</p>
+          </div>
+          <div class="why-card reveal reveal-delay-2">
+            <span class="why-icon" aria-hidden="true">&#x1F4B0;</span>
+            <h3 class="why-title">AFFORDABLE YEARLY PLANS</h3>
+            <p class="why-desc">TRANSPARENT, BUDGET-FRIENDLY PRICING WITH NO HIDDEN CHARGES. KNOW EXACTLY WHAT YOU PAY.</p>
+          </div>
+          <div class="why-card reveal reveal-delay-3">
+            <span class="why-icon" aria-hidden="true">&#x1F3A7;</span>
+            <h3 class="why-title">ONGOING TECHNICAL SUPPORT</h3>
+            <p class="why-desc">24/7 SUPPORT THROUGHOUT YOUR SUBSCRIPTION. WE'RE ALWAYS HERE WHENEVER YOU NEED HELP.</p>
+          </div>
+          <div class="why-card reveal reveal-delay-4">
+            <span class="why-icon" aria-hidden="true">&#x1F4F1;</span>
+            <h3 class="why-title">OPTIMISED FOR MOBILE &amp; DESKTOP</h3>
+            <p class="why-desc">YOUR WEBSITE LOOKS AND WORKS PERFECTLY ON EVERY DEVICE — PHONE, TABLET, AND DESKTOP.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         IDEAL FOR
+    ============================================================ -->
+    <section id="ideal-for" aria-labelledby="ideal-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label reveal">PERFECT FOR</p>
+          <div class="section-line reveal"></div>
+          <h2 class="section-title reveal reveal-delay-1" id="ideal-title">IDEAL FOR</h2>
+          <p class="section-desc reveal reveal-delay-2">WE WORK WITH BUSINESSES OF ALL SIZES AND INDUSTRIES.</p>
+        </div>
+        <div class="ideal-scroll reveal reveal-delay-2">
+          <div class="ideal-pill"><span class="ideal-pill-icon">&#x1F3EA;</span> LOCAL BUSINESSES</div>
+          <div class="ideal-pill"><span class="ideal-pill-icon">&#x1F680;</span> STARTUPS</div>
+          <div class="ideal-pill"><span class="ideal-pill-icon">&#x2615;</span> RESTAURANTS &amp; CAFES</div>
+          <div class="ideal-pill"><span class="ideal-pill-icon">&#x2695;&#xFE0F;</span> CLINICS &amp; HEALTHCARE</div>
+          <div class="ideal-pill"><span class="ideal-pill-icon">&#x1F4BC;</span> COACHES &amp; CONSULTANTS</div>
+          <div class="ideal-pill"><span class="ideal-pill-icon">&#x1F4BB;</span> FREELANCERS &amp; PROFESSIONALS</div>
+          <div class="ideal-pill"><span class="ideal-pill-icon">&#x1F393;</span> EDUCATIONAL INSTITUTES</div>
+          <div class="ideal-pill"><span class="ideal-pill-icon">&#x1F6CD;&#xFE0F;</span> E-COMMERCE BRANDS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SPECIAL OFFER / TRIAL BANNER
+    ============================================================ -->
+    <section id="trial-offer" aria-labelledby="trial-title">
+      <div class="container">
+        <div class="trial-banner reveal">
+          <div class="trial-banner-rocket" aria-hidden="true">&#x1F680;</div>
+          <div>
+            <div class="trial-badge-label">&#x2605; SPECIAL LAUNCH OFFER</div>
+            <h2 class="trial-headline" id="trial-title">TRY BEFORE YOU COMMIT</h2>
+            <p class="trial-sub">
+              GET A FULLY FUNCTIONAL, LIVE WEBSITE FOR 7 DAYS — ABSOLUTELY FREE.
+              EXPERIENCE YOUR WEBSITE IN THE REAL WORLD BEFORE MAKING ANY DECISION.
+              NO CREDIT CARD. NO HIDDEN FEES. ZERO RISK.
+            </p>
+          </div>
+          <div class="trial-actions">
+            <a href="#contact" class="btn btn-primary">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              CLAIM FREE TRIAL
+            </a>
+            <a href="tel:+911234567890" class="btn btn-outline">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+              CALL US NOW
+            </a>
+            <span class="trial-note">+91 12345 67890 &nbsp;|&nbsp; CALL OR WHATSAPP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PORTFOLIO
+    ============================================================ -->
+    <section id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label reveal">OUR WORK</p>
+          <div class="section-line reveal"></div>
+          <h2 class="section-title reveal reveal-delay-1" id="portfolio-title">FEATURED PROJECTS</h2>
+          <p class="section-desc reveal reveal-delay-2">
+            A GLIMPSE INTO THE WEBSITES AND DIGITAL EXPERIENCES WE'VE CRAFTED.
+          </p>
+        </div>
+        <div class="portfolio-grid spotlight-grid" id="portfolio-grid">
+          <article class="portfolio-card spotlight-card reveal reveal-delay-1" aria-label="Project: Restaurant Website">
+            <div class="portfolio-placeholder p1">
+              <div class="portfolio-corner" aria-hidden="true"></div>
+              <div class="portfolio-corner-br" aria-hidden="true"></div>
+              <span class="portfolio-num" aria-hidden="true">01</span>
+              <div class="portfolio-tech-label">RESTAURANT</div>
+            </div>
+            <div class="portfolio-overlay">
+              <h3 class="portfolio-title">SPICE GARDEN RESTAURANT</h3>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">RESPONSIVE</span>
+                <span class="portfolio-tag">WHATSAPP</span>
+                <span class="portfolio-tag">SEO</span>
+              </div>
+            </div>
+          </article>
+          <article class="portfolio-card spotlight-card reveal reveal-delay-2" aria-label="Project: Healthcare Clinic">
+            <div class="portfolio-placeholder p2">
+              <div class="portfolio-corner" aria-hidden="true"></div>
+              <div class="portfolio-corner-br" aria-hidden="true"></div>
+              <span class="portfolio-num" aria-hidden="true">02</span>
+              <div class="portfolio-tech-label">HEALTHCARE</div>
+            </div>
+            <div class="portfolio-overlay">
+              <h3 class="portfolio-title">MEDICARE CLINIC</h3>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">BOOKING</span>
+                <span class="portfolio-tag">MOBILE-FIRST</span>
+                <span class="portfolio-tag">CMS</span>
+              </div>
+            </div>
+          </article>
+          <article class="portfolio-card spotlight-card reveal reveal-delay-3" aria-label="Project: E-Commerce Store">
+            <div class="portfolio-placeholder p3">
+              <div class="portfolio-corner" aria-hidden="true"></div>
+              <div class="portfolio-corner-br" aria-hidden="true"></div>
+              <span class="portfolio-num" aria-hidden="true">03</span>
+              <div class="portfolio-tech-label">E-COMMERCE</div>
+            </div>
+            <div class="portfolio-overlay">
+              <h3 class="portfolio-title">TRENDY THREADS STORE</h3>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">E-COMMERCE</span>
+                <span class="portfolio-tag">PAYMENTS</span>
+                <span class="portfolio-tag">SEO</span>
+              </div>
+            </div>
+          </article>
+          <article class="portfolio-card spotlight-card reveal reveal-delay-2" aria-label="Project: Coaching Business">
+            <div class="portfolio-placeholder p4">
+              <div class="portfolio-corner" aria-hidden="true"></div>
+              <div class="portfolio-corner-br" aria-hidden="true"></div>
+              <span class="portfolio-num" aria-hidden="true">04</span>
+              <div class="portfolio-tech-label">COACHING</div>
+            </div>
+            <div class="portfolio-overlay">
+              <h3 class="portfolio-title">MINDSHIFT COACHING</h3>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">LEAD GEN</span>
+                <span class="portfolio-tag">FORMS</span>
+                <span class="portfolio-tag">SOCIAL</span>
+              </div>
+            </div>
+          </article>
+          <article class="portfolio-card spotlight-card reveal reveal-delay-3" aria-label="Project: Educational Institute">
+            <div class="portfolio-placeholder p5">
+              <div class="portfolio-corner" aria-hidden="true"></div>
+              <div class="portfolio-corner-br" aria-hidden="true"></div>
+              <span class="portfolio-num" aria-hidden="true">05</span>
+              <div class="portfolio-tech-label">EDUCATION</div>
+            </div>
+            <div class="portfolio-overlay">
+              <h3 class="portfolio-title">BRIGHTPATH ACADEMY</h3>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">LMS</span>
+                <span class="portfolio-tag">ADMISSIONS</span>
+                <span class="portfolio-tag">CMS</span>
+              </div>
+            </div>
+          </article>
+          <article class="portfolio-card spotlight-card reveal reveal-delay-4" aria-label="Project: Local Business">
+            <div class="portfolio-placeholder p6">
+              <div class="portfolio-corner" aria-hidden="true"></div>
+              <div class="portfolio-corner-br" aria-hidden="true"></div>
+              <span class="portfolio-num" aria-hidden="true">06</span>
+              <div class="portfolio-tech-label">LOCAL BUSINESS</div>
+            </div>
+            <div class="portfolio-overlay">
+              <h3 class="portfolio-title">PRESTIGE INTERIORS</h3>
+              <div class="portfolio-tags">
+                <span class="portfolio-tag">PORTFOLIO</span>
+                <span class="portfolio-tag">WHATSAPP</span>
+                <span class="portfolio-tag">GOOGLE MAP</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PRICING
+    ============================================================ -->
+    <section id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label reveal">TRANSPARENT PRICING</p>
+          <div class="section-line reveal"></div>
+          <h2 class="section-title reveal reveal-delay-1" id="pricing-title">SIMPLE, HONEST PLANS</h2>
+          <p class="section-desc reveal reveal-delay-2">
+            NO HIDDEN CHARGES. NO SURPRISES. JUST TRANSPARENT PRICING THAT WORKS FOR YOUR BUDGET.
+          </p>
+        </div>
+
+        <div class="pricing-grid spotlight-grid" id="pricing-grid">
+
+          <!-- SETUP -->
+          <article class="pricing-card spotlight-card reveal reveal-delay-1" aria-label="Initial Setup plan">
+            <p class="pricing-tier">FIRST MONTH ONLY</p>
+            <h3 class="pricing-name">INITIAL SETUP</h3>
+            <div class="pricing-price">
+              <span class="price-currency">&#x20B9;</span>
+              <span class="price-amount">1,500</span>
+            </div>
+            <p class="pricing-desc">ONE-TIME SETUP &amp; MAINTENANCE CHARGE FOR YOUR FIRST MONTH. COVERS DESIGN, DEVELOPMENT, HOSTING SETUP, AND LAUNCH.</p>
+            <div class="pricing-divider"></div>
+            <ul class="pricing-features">
+              <li><span class="check" aria-hidden="true">&#x2713;</span> CUSTOM WEBSITE DESIGN</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> FREE HOSTING (YEAR 1)</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> FREE DOMAIN (YEAR 1)</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> MOBILE RESPONSIVE</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> WHATSAPP INTEGRATION</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> SMART INQUIRY FORMS</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> 24/7 TECH SUPPORT</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline pricing-cta">GET STARTED</a>
+          </article>
+
+          <!-- PLATFORM (MOST POPULAR) -->
+          <article class="pricing-card featured spotlight-card reveal reveal-delay-2" aria-label="Platform charge — Most popular">
+            <div class="popular-badge">&#x2605; MONTHLY PLAN</div>
+            <p class="pricing-tier">FIRST MONTH ONLY</p>
+            <h3 class="pricing-name">PLATFORM CHARGE</h3>
+            <div class="pricing-price">
+              <span class="price-currency">&#x20B9;</span>
+              <span class="price-amount">200</span>
+              <span class="price-period">/ MONTH</span>
+            </div>
+            <p class="pricing-desc">ONGOING PLATFORM &amp; SERVER MAINTENANCE FEE FOR YOUR FIRST MONTH. KEEPS YOUR WEBSITE LIVE AND RUNNING SMOOTHLY.</p>
+            <div class="pricing-divider"></div>
+            <ul class="pricing-features">
+              <li><span class="check" aria-hidden="true">&#x2713;</span> SERVER MAINTENANCE</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> UPTIME MONITORING</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> SECURITY UPDATES</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> HEALTH CHECKS</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> FORM MONITORING</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> BROKEN LINK FIXES</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> PRIORITY SUPPORT</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary pricing-cta">GET STARTED</a>
+          </article>
+
+          <!-- ANNUAL RENEWAL -->
+          <article class="pricing-card spotlight-card reveal reveal-delay-3" aria-label="Annual Renewal plan">
+            <p class="pricing-tier">AFTER FIRST MONTH</p>
+            <h3 class="pricing-name">ANNUAL RENEWAL</h3>
+            <div class="pricing-price">
+              <span class="price-currency">&#x20B9;</span>
+              <span class="price-amount">2,000</span>
+              <span class="price-period">/ YEAR</span>
+            </div>
+            <p class="pricing-desc">CONTINUE WITH FULL HOSTING, MAINTENANCE, AND SUPPORT FOR AN ENTIRE YEAR. THE BEST VALUE FOR ONGOING PEACE OF MIND.</p>
+            <div class="pricing-divider"></div>
+            <ul class="pricing-features">
+              <li><span class="check" aria-hidden="true">&#x2713;</span> ANNUAL HOSTING</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> DOMAIN RENEWAL</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> FULL MAINTENANCE</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> UNLIMITED UPDATES</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> CONTENT UPDATES</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> ANNUAL HEALTH AUDIT</li>
+              <li><span class="check" aria-hidden="true">&#x2713;</span> 24/7 SUPPORT</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline pricing-cta">RENEW NOW</a>
+          </article>
+
+        </div>
+
+        <div class="pricing-note reveal reveal-delay-3">
+          &#x26A0;&#xFE0F; NO HIDDEN CHARGES &nbsp;•&nbsp; TRANSPARENT PRICING &nbsp;•&nbsp; 7-DAY FREE TRIAL BEFORE PAYMENT &nbsp;•&nbsp; ALL PRICES IN INR (&#x20B9;)
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT
+    ============================================================ -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label reveal">GET IN TOUCH</p>
+          <div class="section-line reveal"></div>
+          <h2 class="section-title reveal reveal-delay-1" id="contact-title">START YOUR PROJECT</h2>
+          <p class="section-desc reveal reveal-delay-2">
+            READY TO BUILD SOMETHING EXTRAORDINARY? LET'S TALK ABOUT YOUR VISION.
+          </p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info-list">
+            <div class="contact-info-item reveal reveal-delay-1">
+              <span class="contact-icon" aria-hidden="true">&#x1F4DE;</span>
+              <div>
+                <div class="contact-info-label">PHONE / WHATSAPP</div>
+                <div class="contact-info-value">
+                  <a href="tel:+911234567890">+91 12345 67890</a><br>
+                  <a href="https://wa.me/911234567890">+91 12345 67890</a>
+                </div>
+              </div>
+            </div>
+            <div class="contact-info-item reveal reveal-delay-2">
+              <span class="contact-icon" aria-hidden="true">&#x1F4E7;</span>
+              <div>
+                <div class="contact-info-label">EMAIL</div>
+                <div class="contact-info-value">
+                  <a href="mailto:hello@velvetpixelstudios.com">HELLO@VELVETPIXELSTUDIOS.COM</a>
+                </div>
+              </div>
+            </div>
+            <div class="contact-info-item reveal reveal-delay-3">
+              <span class="contact-icon" aria-hidden="true">&#x1F310;</span>
+              <div>
+                <div class="contact-info-label">WEBSITE</div>
+                <div class="contact-info-value">
+                  <a href="https://www.velvetpixelstudios.com" target="_blank" rel="noopener">WWW.VELVETPIXELSTUDIOS.COM</a>
+                </div>
+              </div>
+            </div>
+            <div class="contact-info-item reveal reveal-delay-4">
+              <span class="contact-icon" aria-hidden="true">&#x1F4CD;</span>
+              <div>
+                <div class="contact-info-label">LOCATION &amp; RESPONSE</div>
+                <div class="contact-info-value">REMOTE-FIRST — WORLDWIDE<br>RESPONSE WITHIN 24 HOURS</div>
+              </div>
+            </div>
+            <div class="contact-info-item reveal reveal-delay-5">
+              <span class="contact-icon" aria-hidden="true">&#x1F4F7;</span>
+              <div>
+                <div class="contact-info-label">SOCIAL MEDIA</div>
+                <div class="contact-info-value">
+                  <div class="social-links">
+                    <a href="https://instagram.com/velvetpixel.studios" target="_blank" rel="noopener" class="social-link">
+                      &#x1F4F8; @VELVETPIXEL.STUDIOS
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal reveal-delay-2" id="contact-form" novalidate aria-label="Project inquiry form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cf-name">YOUR NAME</label>
+                <input type="text" id="cf-name" name="name" class="form-control" placeholder="JOHN DOE" autocomplete="name" required />
+              </div>
+              <div class="form-group">
+                <label for="cf-email">EMAIL ADDRESS</label>
+                <input type="email" id="cf-email" name="email" class="form-control" placeholder="JOHN@COMPANY.COM" autocomplete="email" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cf-phone">PHONE / WHATSAPP</label>
+                <input type="tel" id="cf-phone" name="phone" class="form-control" placeholder="+91 98765 43210" autocomplete="tel" />
+              </div>
+              <div class="form-group">
+                <label for="cf-service">SERVICE NEEDED</label>
+                <select id="cf-service" name="service" class="form-control">
+                  <option value="" disabled selected>SELECT SERVICE</option>
+                  <option value="business-website">BUSINESS WEBSITE</option>
+                  <option value="ecommerce">E-COMMERCE STORE</option>
+                  <option value="responsive">RESPONSIVE DESIGN</option>
+                  <option value="seo">SEO &amp; PERFORMANCE</option>
+                  <option value="maintenance">WEBSITE MAINTENANCE</option>
+                  <option value="trial">7-DAY FREE TRIAL</option>
+                  <option value="full">FULL PACKAGE</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cf-budget">BUDGET RANGE</label>
+              <select id="cf-budget" name="budget" class="form-control">
+                <option value="" disabled selected>SELECT BUDGET</option>
+                <option value="trial">JUST THE FREE TRIAL FIRST</option>
+                <option value="setup">&#x20B9;1,500 SETUP</option>
+                <option value="annual">&#x20B9;2,000 ANNUAL PLAN</option>
+                <option value="custom">CUSTOM QUOTE</option>
+                <option value="discuss">LET'S DISCUSS</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cf-message">YOUR MESSAGE</label>
+              <textarea id="cf-message" name="message" class="form-control" placeholder="TELL US ABOUT YOUR BUSINESS, GOALS, AND WHAT YOU NEED..." rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit" id="form-submit-btn">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              SEND MESSAGE
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="Screenshot 2026-06-19 214118.png" alt="Velvet Pixel Studios Logo" />
+          <div class="footer-brand-text">
+            VELVET PIXEL STUDIOS
+            <small>BUILDING YOUR DIGITAL PRESENCE, ONE PIXEL AT A TIME</small>
+          </div>
+        </div>
+        <ul class="footer-links" role="list">
+          <li><a href="#hero">HOME</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#services">SERVICES</a></li>
+          <li><a href="#included">INCLUDED</a></li>
+          <li><a href="#how-it-works">HOW IT WORKS</a></li>
+          <li><a href="#pricing">PRICING</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+        <p class="footer-copy">
+          &#169; 2026 VELVET PIXEL STUDIOS. ALL RIGHTS RESERVED. &nbsp;|&nbsp;
+          <a href="mailto:hello@velvetpixelstudios.com" style="color:var(--blue);text-decoration:none;">HELLO@VELVETPIXELSTUDIOS.COM</a> &nbsp;|&nbsp;
+          <a href="https://instagram.com/velvetpixel.studios" style="color:var(--white-dim);text-decoration:none;">&#x1F4F8; @VELVETPIXEL.STUDIOS</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================
+       PREFERS-REDUCED-MOTION
+    ===================================================== */
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* =====================================================
+       INTRO LOADER
+    ===================================================== */
+    (function () {
+      var loader   = document.getElementById('intro-loader');
+      var fill     = document.getElementById('loader-fill');
+      var pctLabel = document.getElementById('loader-pct');
+      var bar      = fill.parentElement;
+      var phases   = ['INITIALIZING', 'LOADING ASSETS', 'BUILDING PIXELS', 'READY'];
+
+      if (prefersReduced) { loader.classList.add('hide'); triggerHeroReveal(); return; }
+
+      var pct = 0;
+      function tick() {
+        pct += Math.random() * 3.5 + 0.5;
+        if (pct > 100) pct = 100;
+        fill.style.width = pct + '%';
+        bar.setAttribute('aria-valuenow', Math.round(pct));
+        var pi = Math.min(Math.floor((pct / 100) * phases.length), phases.length - 1);
+        pctLabel.textContent = phases[pi] + '... ' + Math.round(pct) + '%';
+        if (pct < 100) { requestAnimationFrame(tick); } else { setTimeout(dismiss, 450); }
+      }
+      function dismiss() { loader.classList.add('hide'); setTimeout(triggerHeroReveal, 120); }
+      setTimeout(function() { requestAnimationFrame(tick); }, 350);
+    })();
+
+    function triggerHeroReveal() {
+      document.querySelectorAll('.hero-reveal').forEach(function(el, i) {
+        setTimeout(function() { el.classList.add('visible'); }, i * 130);
+      });
+    }
+
+    /* =====================================================
+       NAVBAR — scroll + active link
+    ===================================================== */
+    var navbar   = document.getElementById('navbar');
+    var sections = document.querySelectorAll('section[id]');
+    var navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', function() {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+      var current = '';
+      sections.forEach(function(sec) { if (window.scrollY >= sec.offsetTop - 130) current = sec.id; });
+      navLinks.forEach(function(a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+    }, { passive: true });
+
+    /* =====================================================
+       MOBILE MENU
+    ===================================================== */
+    var hamburger     = document.getElementById('hamburger');
+    var mobileMenu    = document.getElementById('mobile-menu');
+    var mobileOverlay = document.getElementById('mobile-overlay');
+    var mobileClose   = document.getElementById('mobile-close');
+
+    function openMobileMenu() {
+      hamburger.classList.add('open'); hamburger.setAttribute('aria-expanded', 'true');
+      mobileMenu.classList.add('open'); mobileMenu.setAttribute('aria-hidden', 'false');
+      mobileOverlay.classList.add('open'); mobileOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileMenu() {
+      hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open'); mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileOverlay.classList.remove('open'); mobileOverlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', openMobileMenu);
+    mobileClose.addEventListener('click', closeMobileMenu);
+    mobileOverlay.addEventListener('click', closeMobileMenu);
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMobileMenu(); });
+
+    /* =====================================================
+       SCROLL-REVEAL
+    ===================================================== */
+    if (!prefersReduced) {
+      var revealObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObs.unobserve(entry.target); }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+      document.querySelectorAll('.reveal').forEach(function(el) { revealObs.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+    }
+
+    /* =====================================================
+       COUNTER ANIMATION
+    ===================================================== */
+    function animateCounter(el) {
+      var target = parseInt(el.dataset.count, 10);
+      var duration = 1600; var start = performance.now();
+      function step(now) {
+        var p = Math.min((now - start) / duration, 1);
+        el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    var counterObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting && !entry.target.dataset.counted) {
+          entry.target.dataset.counted = 'true'; animateCounter(entry.target); counterObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-number[data-count]').forEach(function(el) { counterObs.observe(el); });
+
+    /* =====================================================
+       SPOTLIGHT HOVER — JS fallback
+    ===================================================== */
+    function initSpotlight(gridId) {
+      var grid = document.getElementById(gridId);
+      if (!grid) return;
+      var cards = Array.from(grid.querySelectorAll('.spotlight-card'));
+      var hasSupport = false;
+      try { hasSupport = CSS.supports('selector(:has(*))'); } catch(e) {}
+      if (hasSupport) return;
+      cards.forEach(function(hovered) {
+        hovered.addEventListener('mouseenter', function() {
+          cards.forEach(function(card) {
+            if (card !== hovered) { card.style.transform = 'scale(0.94)'; card.style.filter = 'brightness(0.55) blur(1px)'; }
+            else { card.style.transform = 'scale(1.06) translateZ(0)'; card.style.filter = 'brightness(1) blur(0)'; card.style.zIndex = '10'; card.style.boxShadow = '0 20px 50px rgba(0,212,255,0.2), 0 0 0 1px rgba(0,212,255,0.3), 0 0 20px rgba(0,212,255,0.5)'; }
+          });
+        });
+        hovered.addEventListener('mouseleave', function() {
+          cards.forEach(function(card) { card.style.transform = ''; card.style.filter = ''; card.style.zIndex = ''; card.style.boxShadow = ''; });
+        });
+      });
+    }
+    initSpotlight('services-grid');
+    initSpotlight('portfolio-grid');
+    initSpotlight('pricing-grid');
+
+    /* =====================================================
+       CONTACT FORM
+    ===================================================== */
+    var form = document.getElementById('contact-form');
+    var submitBtn = document.getElementById('form-submit-btn');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name    = document.getElementById('cf-name').value.trim();
+      var email   = document.getElementById('cf-email').value.trim();
+      var message = document.getElementById('cf-message').value.trim();
+      if (!name || !email || !message) { showFormMsg('PLEASE FILL IN ALL REQUIRED FIELDS.', 'error'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFormMsg('PLEASE ENTER A VALID EMAIL ADDRESS.', 'error'); return; }
+      submitBtn.textContent = 'SENDING...'; submitBtn.disabled = true;
+      setTimeout(function() {
+        showFormMsg('MESSAGE SENT! WE\'LL BE IN TOUCH WITHIN 24 HOURS. CHECK YOUR WHATSAPP / EMAIL.', 'success');
+        form.reset();
+        submitBtn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> SEND MESSAGE';
+        submitBtn.disabled = false;
+      }, 1800);
+    });
+
+    function showFormMsg(msg, type) {
+      var ex = document.getElementById('form-msg'); if (ex) ex.remove();
+      var div = document.createElement('div'); div.id = 'form-msg';
+      div.textContent = msg; div.setAttribute('role', 'alert');
+      div.style.cssText = 'margin-top:1rem;padding:0.85rem 1rem;border-radius:6px;font-size:0.72rem;letter-spacing:0.08em;font-family:var(--font-body);text-transform:uppercase;' +
+        (type === 'success'
+          ? 'background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);color:var(--blue)'
+          : 'background:rgba(255,60,60,0.08);border:1px solid rgba(255,60,60,0.3);color:#ff6060');
+      form.appendChild(div);
+    }
+
+    /* =====================================================
+       SMOOTH SCROLL
+    ===================================================== */
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        var target = document.querySelector(this.getAttribute('href'));
+        if (!target) return; e.preventDefault();
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
